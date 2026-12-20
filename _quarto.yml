@@ -1,0 +1,62 @@
+project:
+  type: website
+  output-dir: _site
+  render:
+    - "*.qmd"
+    - "blog/**/*.qmd"
+    - "publications/**/*.qmd"
+  resources:
+    - "files/**"
+    - ".nojekyll"
+
+website:
+  title: "akhasanovv"
+  description: "Личный сайт: обо мне, публикации и математический блог."
+  site-url: "https://akhasanovv.github.io"
+  navbar:
+    background: light
+    left:
+      - href: index.qmd
+        text: About
+      - href: publications.qmd
+        text: Публикации
+      - href: blog.qmd
+        text: Блог
+    right:
+      - icon: github
+        href: https://github.com/akhasanovv
+        aria-label: GitHub
+      - icon: rss
+        href: blog.xml
+        aria-label: RSS блога
+  search:
+    location: navbar
+    type: overlay
+  page-footer:
+    left: "Математика · исследования · заметки"
+    right:
+      - text: RSS
+        href: blog.xml
+      - text: GitHub
+        href: https://github.com/akhasanovv
+
+lang: ru
+
+format:
+  html:
+    theme: cosmo
+    css: styles.css
+    toc: true
+    toc-title: "На этой странице"
+    html-math-method: mathjax
+    code-copy: true
+    anchor-sections: true
+    smooth-scroll: true
+    link-external-newwindow: true
+    mainfont: "system-ui, -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif"
+    fontsize: 1.05em
+    linestretch: 1.7
+
+# Посты с формулами не требуют Python, R или установки TeX.
+execute:
+  enabled: false

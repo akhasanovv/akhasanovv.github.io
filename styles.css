@@ -1,0 +1,126 @@
+:root {
+  --site-paper: #fbfaf7;
+  --site-ink: #23313e;
+  --site-accent: #176d70;
+  --site-muted: #626b73;
+  --site-rule: #e3e3dd;
+  --bs-link-color: var(--site-accent);
+  --bs-link-hover-color: #104b4d;
+}
+
+body {
+  background: var(--site-paper);
+  color: var(--site-ink);
+}
+
+.navbar {
+  background: var(--site-paper) !important;
+  border-bottom: 1px solid var(--site-rule);
+  padding-block: 1rem;
+}
+
+.navbar-brand {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+  font-weight: 700;
+  letter-spacing: -0.04em;
+}
+
+.navbar-nav .nav-link.active {
+  color: var(--site-accent);
+  font-weight: 600;
+}
+
+#quarto-content {
+  padding-top: 2rem;
+}
+
+.quarto-title h1.title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(2.2rem, 5vw, 3.5rem);
+  font-weight: 400;
+  letter-spacing: -0.045em;
+  line-height: 1.15;
+  text-wrap: balance;
+}
+
+.quarto-title .subtitle {
+  color: var(--site-muted);
+  font-size: 1.1rem;
+  margin-top: 0.9rem;
+}
+
+h2, h3 {
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+h2 {
+  border-bottom-color: var(--site-rule);
+  margin-top: 2.3rem;
+}
+
+.eyebrow {
+  color: var(--site-accent);
+  font-size: 0.75rem;
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+}
+
+.profile-links p {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+  margin-block: 1.6rem 2rem;
+}
+
+.btn-outline-primary {
+  --bs-btn-color: var(--site-accent);
+  --bs-btn-border-color: var(--site-accent);
+  --bs-btn-hover-bg: var(--site-accent);
+  --bs-btn-hover-border-color: var(--site-accent);
+  --bs-btn-active-bg: var(--site-accent);
+  --bs-btn-active-border-color: var(--site-accent);
+  border-radius: 0.3rem;
+}
+
+.quarto-listing-default .quarto-post {
+  border-bottom-color: var(--site-rule);
+  padding-block: 1.6rem;
+}
+
+.quarto-post .listing-title {
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.45rem;
+}
+
+.theorem {
+  border-left: 3px solid var(--site-accent);
+  background: #176d7008;
+  padding: 1rem 1.3rem;
+  margin-block: 1.8rem;
+}
+
+mjx-container[display="true"] {
+  max-width: 100%;
+  overflow-x: auto;
+  overflow-y: hidden;
+  padding-block: 0.4rem;
+}
+
+.nav-footer {
+  border-top: 1px solid var(--site-rule);
+  color: var(--site-muted);
+  margin-top: 3rem;
+}
+
+@media (max-width: 767px) {
+  #quarto-content {
+    padding-top: 1rem;
+  }
+
+  .quarto-listing-table {
+    overflow-x: auto;
+  }
+}

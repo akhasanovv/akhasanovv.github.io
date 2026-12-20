@@ -1,0 +1,13 @@
+---
+title: "Блог"
+subtitle: "Математические заметки, идеи и подробные разборы."
+toc: false
+listing:
+  contents: blog/**/*.qmd
+  type: default
+  sort: "date desc"
+  categories: true
+  fields: [date, title, description, categories]
+  date-format: "D MMM YYYY"
+  feed: true
+---
