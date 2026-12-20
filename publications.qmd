@@ -2,20 +2,6 @@
 title: "Публикации"
 subtitle: "Работы, препринты и материалы к ним."
 toc: false
-listing:
-  contents: publications/**/*.qmd
-  type: table
-  sort: "date desc"
-  fields: [date, title, author, venue]
-  field-display-names:
-    date: Год
-    title: Работа
-    author: Авторы
-    venue: Издание
-  date-format: "YYYY"
-  filter-ui: true
-  sort-ui: true
 ---
 
-<!-- Удалите пример публикации и добавьте свои работы.
-     Каждая работа — publications/<название>/index.qmd. -->
+Статьи и препринты появятся здесь.

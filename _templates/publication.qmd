@@ -2,7 +2,7 @@
 title: "Название работы"
 description: "Короткое описание результата."
 author:
-  - name: "Ваше имя"
+  - name: "akhasanovv"
 date: 2026-12-20
 venue: "Название конференции / журнала"
 draft: true

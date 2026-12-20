@@ -6,7 +6,6 @@ project:
     - "blog/**/*.qmd"
     - "publications/**/*.qmd"
   resources:
-    - "files/**"
     - ".nojekyll"
 
 website:
