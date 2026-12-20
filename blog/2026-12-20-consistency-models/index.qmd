@@ -1,59 +1,35 @@
 ---
-title: "Consistency Models: генерация за один шаг"
-description: "Моя презентация о consistency models: основная идея, два способа обучения и ограничения метода."
+title: "Consistency Models: Mathematical Intuition"
+description: "Learning the endpoint of a probability flow ODE."
 date: 2026-12-20
-categories: [генеративные модели, диффузия, доклады]
+categories: [generative models, diffusion, mathematics]
 ---
 
-В этой презентации я разбираю статью
-[Consistency Models](https://arxiv.org/abs/2303.01469)
-Yang Song, Prafulla Dhariwal, Mark Chen и Ilya Sutskever (ICML 2023).
-Ниже — основная идея и выводы из доклада.
-
-[Открыть презентацию — PDF, 37 слайдов, 30 МБ](consistency-models.pdf){.btn .btn-outline-primary}
-
-## Основная идея
-
-Диффузионная модель генерирует объект, постепенно убирая шум.
-Consistency model учится сразу отображать разные точки одной траектории
-probability flow ODE в её общую конечную точку при малом уровне шума $\varepsilon$:
+A probability flow ODE defines deterministic trajectories from a noisy
+distribution at time $T$ to a nearly clean distribution at time $\varepsilon$.
+Let $x_t$ and $x_s$ be two points on the same trajectory. A consistency
+function maps both points to its endpoint:
 
 $$
-f_\theta(x_t,t) \approx f_\theta(x_s,s) \approx x_\varepsilon,
+f(x_t,t) = f(x_s,s) = x_\varepsilon,
 \qquad s,t \in [\varepsilon,T].
 $$
 
-Здесь $x_t$ и $x_s$ лежат на одной траектории. Граничное условие
-$f_\theta(x,\varepsilon)=x$ закрепляет результат в её конце.
-После обучения можно начать с гауссовского шума $x_T$ и получить объект
-за один вызов сети. Несколько шагов с повторным зашумлением позволяют
-обменять дополнительные вычисления на качество.
+The boundary condition $f(x,\varepsilon)=x$ anchors this map: at the endpoint,
+the answer is already the input itself.
 
-## Как обучать
+The mathematical intuition is to learn a quantity that stays constant along
+each trajectory. Moving along the flow changes $x_t$ and $t$, but leaves
+$f(x_t,t)$ unchanged. Different trajectories can have different endpoints.
 
-- **Consistency distillation (CD)** использует предобученную диффузионную
-  модель: её численный решатель строит соседние точки траектории,
-  а consistency model учится согласовывать предсказания на них.
-- **Consistency training (CT)** обходится без такого учителя.
-  Пары строятся из одного объекта $x_0$ и одного шума $z$:
-  $x_0+t_{n+1}z$ и $x_0+t_nz$; модель согласовывает их предсказания.
-  Связь этого обучения с дистилляцией обосновывается в пределе мелкой сетки
-  при предположениях теоремы.
+A neural network $f_\theta$ approximates this endpoint map. Under the
+variance-exploding noise convention, the distribution at a sufficiently
+large $T$ is approximated by a Gaussian, so sampling becomes
 
-## Выводы из презентации
+$$
+x_T \sim \mathcal{N}(0,T^2 I),
+\qquad \widehat{x}_\varepsilon = f_\theta(x_T,T).
+$$
 
-- **Меньше вызовов сети не означает более дешёвое обучение.**
-  В статье нет сопоставимого сравнения с progressive distillation по времени
-  или GPU-часам; для CD нужно учитывать и предобучение учителя.
-- **У двух способов обучения разные ограничения.** CD наследует ошибки
-  учителя и добавляет численные ошибки; CT в приведённых экспериментах
-  уступает CD по FID и полноте покрытия распределения (recall).
-- **Асимптотическая теория не гарантирует успешную оптимизацию**
-  на конечной сетке уровней шума.
-- **Одношаговая генерация не делает все применения одношаговыми.**
-  Приведённые в работе примеры колоризации, super-resolution и inpainting
-  используют 40 шагов.
-
-Для меня главный итог — оценивать вместе качество, число вызовов сети
-и полную стоимость обучения. Выигрыш в одном из этих измерений
-сам по себе ещё не описывает весь метод.
+The network predicts where the trajectory ends in a single evaluation,
+without numerically following all its intermediate points.

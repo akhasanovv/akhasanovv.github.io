@@ -1,6 +1,6 @@
 # akhasanovv.github.io
 
-Персональный блог о математике, машинном обучении и исследованиях.
-Заметки, публикации и материалы докладов.
+A personal blog about mathematics, machine learning, and research.
+Notes, publications, and talk materials.
 
-[Открыть сайт](https://akhasanovv.github.io/)
+[Visit the website](https://akhasanovv.github.io/)

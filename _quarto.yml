@@ -7,10 +7,11 @@ project:
     - "publications/**/*.qmd"
   resources:
     - ".nojekyll"
+    - "blog/**/consistency-models.pdf"
 
 website:
   title: "akhasanovv"
-  description: "Личный сайт: обо мне, публикации и математический блог."
+  description: "A personal website about mathematics, machine learning, and research."
   site-url: "https://akhasanovv.github.io"
   navbar:
     background: light
@@ -18,35 +19,35 @@ website:
       - href: index.qmd
         text: About
       - href: publications.qmd
-        text: Публикации
+        text: Publications
       - href: blog.qmd
-        text: Блог
+        text: Blog
     right:
       - icon: github
         href: https://github.com/akhasanovv
         aria-label: GitHub
       - icon: rss
         href: blog.xml
-        aria-label: RSS блога
+        aria-label: Blog RSS
   search:
     location: navbar
     type: overlay
   page-footer:
-    left: "Математика · исследования · заметки"
+    left: "Mathematics · research · notes"
     right:
       - text: RSS
         href: blog.xml
       - text: GitHub
         href: https://github.com/akhasanovv
 
-lang: ru
+lang: en
 
 format:
   html:
     theme: cosmo
     css: styles.css
     toc: true
-    toc-title: "На этой странице"
+    toc-title: "On this page"
     html-math-method: mathjax
     code-copy: true
     anchor-sections: true
@@ -56,6 +57,6 @@ format:
     fontsize: 1.05em
     linestretch: 1.7
 
-# Посты с формулами не требуют Python, R или установки TeX.
+# Mathematical posts do not require Python, R, or a TeX installation.
 execute:
   enabled: false

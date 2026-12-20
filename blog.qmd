@@ -1,6 +1,6 @@
 ---
-title: "Блог"
-subtitle: "Математические заметки, идеи и подробные разборы."
+title: "Blog"
+subtitle: "Mathematical notes, ideas, and detailed explanations."
 toc: false
 listing:
   contents: blog/**/*.qmd

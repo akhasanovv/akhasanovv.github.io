@@ -1,20 +1,20 @@
 ---
-title: "Название работы"
-description: "Короткое описание результата."
+title: "Paper title"
+description: "A short description of the result."
 author:
   - name: "akhasanovv"
 date: 2026-12-20
-venue: "Название конференции / журнала"
+venue: "Conference or journal name"
 draft: true
 ---
 
-## Аннотация
+## Abstract
 
-Краткое описание задачи, метода и результатов.
+A brief description of the problem, method, and results.
 
-## Материалы
+## Materials
 
-<!-- Сначала загрузите файлы, затем раскомментируйте ссылки:
+<!-- Add the files first, then uncomment the links:
 
 [PDF](../../files/paper.pdf)
 

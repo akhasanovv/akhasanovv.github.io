@@ -1,6 +1,6 @@
 ---
 title: "akhasanovv"
-subtitle: "Математика и машинное обучение"
+subtitle: "Mathematics and machine learning"
 toc: false
 ---
 
@@ -8,21 +8,21 @@ toc: false
 About
 :::
 
-Пишу о математике и машинном обучении, делюсь заметками и материалами докладов.
+I write about mathematics and machine learning and share notes and talk materials.
 
 ::: {.profile-links}
 [GitHub](https://github.com/akhasanovv){.btn .btn-outline-primary}
-[Публикации](publications.qmd){.btn .btn-outline-primary}
-[Блог](blog.qmd){.btn .btn-outline-primary}
+[Publications](publications.qmd){.btn .btn-outline-primary}
+[Blog](blog.qmd){.btn .btn-outline-primary}
 :::
 
-## Интересы
+## Interests
 
-- Математика и её приложения.
-- Вероятностные модели и машинное обучение.
-- Понятные объяснения сложных идей.
+- Mathematics and its applications.
+- Probabilistic models and machine learning.
+- Clear explanations of complex ideas.
 
-## На этом сайте
+## On this site
 
-Место для [математических заметок](blog.qmd), [публикаций](publications.qmd)
-и материалов докладов.
+A home for [mathematical notes](blog.qmd), [publications](publications.qmd),
+and materials from talks.

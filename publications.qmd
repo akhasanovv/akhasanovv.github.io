@@ -1,7 +1,7 @@
 ---
-title: "Публикации"
-subtitle: "Работы, препринты и материалы к ним."
+title: "Publications"
+subtitle: "Papers, preprints, and supporting materials."
 toc: false
 ---
 
-Статьи и препринты появятся здесь.
+Papers and preprints will appear here.

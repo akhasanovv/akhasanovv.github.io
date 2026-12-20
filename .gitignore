@@ -2,7 +2,7 @@
 /_site/
 .DS_Store
 
-# Документы и приложения хранятся вместе с сайтом.
+# Documents and attachments are stored with the site.
 !*.pdf
 !*.csv
 
